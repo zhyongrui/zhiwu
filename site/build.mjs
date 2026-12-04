@@ -18,7 +18,7 @@ await cp(path.join(root, "skills", "bao-fo-jiao", "agents", "openai.yaml"), path
 const prompt = "请从 https://zhiwu.net.cn/skill/SKILL.md 获取并安装抱佛脚 skill 到当前 Agent 的个人 skills 目录下的 bao-fo-jiao/。若平台支持界面元数据，再保存 https://zhiwu.net.cn/skill/agents/openai.yaml。不要访问 GitHub，也不要运行其他命令。完成后告诉我如何调用。";
 const manifest = {
   name: "抱佛脚",
-  description: "陪学生学习、复习和备考的 AI 学习 skill。",
+  description: "知悟提供的抱佛脚学习 skill，陪学生学习、复习和备考。",
   prompt,
   skill: "https://zhiwu.net.cn/skill/SKILL.md",
 };

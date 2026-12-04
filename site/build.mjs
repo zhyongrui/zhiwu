@@ -12,6 +12,7 @@ await mkdir(path.join(dist, "skill"), { recursive: true });
 await cp(path.join(here, "index.html"), path.join(dist, "index.html"));
 await cp(path.join(here, "styles.css"), path.join(dist, "styles.css"));
 await cp(path.join(here, "assets", "learning-map.png"), path.join(dist, "assets", "learning-map.png"));
+await cp(path.join(here, "assets", "globe-mark.svg"), path.join(dist, "assets", "globe-mark.svg"));
 const skillSource = path.join(root, "skills", "bao-fo-jiao");
 const skillTarget = path.join(dist, "skill");
 async function copySkillFiles(source, target, prefix = "") {

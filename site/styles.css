@@ -34,8 +34,8 @@ button, textarea { font: inherit; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; }
 .brand-mark {
-  width: 32px; height: 32px; display: grid; place-items: center;
-  border-radius: 8px; background: var(--green); color: white; font-size: 17px;
+  width: 36px; height: 36px; display: block;
+  border-radius: 10px;
 }
 .repo-link, .footer a { color: var(--muted); font-size: 14px; }
 .repo-link:hover, .footer a:hover, .file-link:hover { color: var(--green); }

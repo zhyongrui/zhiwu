@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7faf8">
+    <meta name="description" content="让你的 AI Agent 安装知悟学习 skill，陪你一步步学习、复习和备考。">
+    <title>知悟 · 陪你学会</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="知悟首页">
+        <span class="brand-mark" aria-hidden="true">知</span>
+        <span>知悟</span>
+      </a>
+      <a class="repo-link" href="https://github.com/zhyongrui/zhiwu" target="_blank" rel="noreferrer">项目仓库 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="install-section" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="status-dot"></span> 学习 skill · 现在可安装</div>
+        <h1 id="page-title">让你的 Agent<br><span>陪你学会。</span></h1>
+        <p class="intro">知悟会先了解你要学什么、手头有哪些资料，再和你一起定计划、分阶段学习。把下面这句话发给你的 AI Agent，就能开始安装。</p>
+
+        <div class="prompt-label-row">
+          <label for="install-prompt">安装提示词</label>
+          <span class="prompt-hint">复制后发给你的 Agent</span>
+        </div>
+        <div class="prompt-box">
+        <textarea id="install-prompt" readonly spellcheck="false" aria-label="知悟安装提示词">请从 https://zhiwu.net.cn/skill/SKILL.md 获取并安装知悟 skill 到当前 Agent 的个人 skills 目录。若平台支持界面元数据，再保存 https://zhiwu.net.cn/skill/agents/openai.yaml。不要访问 GitHub，也不要运行其他命令。完成后告诉我如何调用。</textarea>
+          <div class="prompt-actions">
+            <a class="file-link" href="/skill/SKILL.md" target="_blank" rel="noreferrer">查看 skill 文件 <span aria-hidden="true">↗</span></a>
+            <button id="copy-button" class="copy-button" type="button">
+              <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"></path></svg>
+              <span id="copy-label">复制提示词</span>
+            </button>
+          </div>
+        </div>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+
+        <div class="next-step">
+          <span class="next-number">01</span>
+          <p><strong>安装完成后</strong><br>对 Agent 说「我想学习」，知悟会一步步问你科目、目标和现有资料。</p>
+          <span class="next-arrow" aria-hidden="true">↓</span>
+        </div>
+      </section>
+
+      <figure class="learning-visual">
+        <img src="/assets/learning-map.png" alt="打开的学习笔记、概念关系图和逐步完成的学习计划">
+        <figcaption>从一个问题开始，逐步搭起知识模型。</figcaption>
+      </figure>
+
+      <section class="how-section" aria-labelledby="how-title">
+        <div class="section-heading">
+          <span class="section-kicker">开始之后</span>
+          <h2 id="how-title">一小步一小步，走到学会</h2>
+        </div>
+        <ol class="steps-list">
+          <li><span class="step-index">1</span><div><h3>说说你的目标</h3><p>学习新内容、准备考试，或补一个薄弱点。</p></div></li>
+          <li><span class="step-index">2</span><div><h3>盘点资料和起点</h3><p>先看老师资料和已有笔记，找出需要补的地方。</p></div></li>
+          <li><span class="step-index">3</span><div><h3>定计划，马上开始</h3><p>把目标拆成短任务，边学边练，根据进度调整。</p></div></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>知悟 · 学习由你一步步完成</span>
+      <a href="https://github.com/zhyongrui/zhiwu" target="_blank" rel="noreferrer">查看项目 <span aria-hidden="true">↗</span></a>
+    </footer>
+    <script>
+      const button = document.querySelector("#copy-button");
+      const prompt = document.querySelector("#install-prompt");
+      const label = document.querySelector("#copy-label");
+      const status = document.querySelector("#copy-status");
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(prompt.value);
+          label.textContent = "已复制";
+          status.textContent = "提示词已复制，可以粘贴给你的 Agent。";
+        } catch {
+          prompt.focus();
+          prompt.select();
+          status.textContent = "浏览器未允许剪贴板访问。已选中提示词，请手动复制。";
+        }
+        window.setTimeout(() => { label.textContent = "复制提示词"; }, 2200);
+      });
+    </script>
+  </body>
+</html>

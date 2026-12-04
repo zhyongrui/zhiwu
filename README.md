@@ -4,12 +4,15 @@
 
 目前仓库包含知悟 skill，是学习流程和教学交互的第一版。客户端软件尚未开始开发。
 
+知悟安装页位于 `site/`，现已部署到 [zhiwu.net.cn](https://zhiwu.net.cn)。构建后会将 skill 发布到 `site/dist/skill/`，首页提供可复制的 agent 安装提示词。维护 skill 时只改 `skills/zhiwu/` 下的源文件，再重新构建并部署网站。
+
 ## 仓库方向
 
 采用 monorepo，按产品边界放置不同端的客户端，并把可共享的学习流程、内容模型和设计规范沉淀为公共模块。客户端开始实现后，预期结构如下；现在不创建空目录：
 
 ```text
 skills/zhiwu/       可复用的知悟 skill
+site/               安装页和静态站点构建脚本
 apps/web/           网页客户端
 apps/ios/           iOS 客户端
 apps/android/       Android 客户端
@@ -28,6 +31,16 @@ docs/               产品与架构决策
 ## 使用 Skill
 
 将 `skills/zhiwu/` 复制到支持 Agent Skills 的工具的 skills 目录，并按该工具的方式调用 `zhiwu`。Codex 用户可将其安装到 `~/.codex/skills/zhiwu/`。
+
+### 构建安装页
+
+需要 Node.js 18 或更新版本：
+
+```sh
+node site/build.mjs
+```
+
+将 `site/dist/` 部署到静态网站服务器。部署后 agent 可通过 `https://zhiwu.net.cn/skill/SKILL.md` 获取 skill。
 
 ## 许可
 

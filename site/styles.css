@@ -84,7 +84,6 @@ h1 span { color: var(--green); }
 .copy-button:focus-visible, a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 .copy-icon { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .copy-status { min-height: 24px; margin: 5px 0 0; color: var(--green); font-size: 13px; }
-.platform-note { margin: 0 0 10px; color: #84918b; font-size: 12px; }
 .next-step { display: flex; align-items: flex-start; gap: 15px; margin-top: 22px; padding: 17px 0; border-top: 1px solid var(--line); }
 .next-number { color: var(--coral); font-size: 12px; font-weight: 700; }
 .next-step p { flex: 1; margin: -3px 0 0; color: var(--muted); font-size: 14px; }

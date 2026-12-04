@@ -49,3 +49,11 @@ node site/build.mjs
 ## 参与
 
 功能建议和问题请使用 GitHub Discussions 与 Issues。提交代码前请阅读 [贡献指南](CONTRIBUTING.md)。
+
+### 使用 Agent 协助贡献
+
+把这句话发给 Agent，并补上你想解决的问题：
+
+```text
+我想为知悟贡献代码，请先阅读 https://github.com/zhyongrui/zhiwu 的 CONTRIBUTING.md 并按其中流程处理这个问题：[问题]
+```

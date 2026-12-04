@@ -93,8 +93,17 @@ h1 span { color: var(--green); }
 .learning-visual img { display: block; width: 100%; max-height: 440px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
 .learning-visual figcaption { margin-top: 8px; color: #7b8983; font-size: 12px; }
 .how-section { padding: 68px 0 75px; }
+.contribute-section { padding: 0 0 68px; }
 .section-heading { margin-bottom: 26px; }
 .section-heading h2 { margin: 8px 0 0; font-size: 25px; line-height: 1.4; }
+.contribute-section .section-heading { margin-bottom: 18px; }
+.contribute-section .section-heading p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.contribute-prompt {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 15px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+}
+.contribute-prompt code { color: #40514b; font-family: inherit; font-size: 14px; overflow-wrap: anywhere; }
+.contribute-prompt .copy-button { flex: 0 0 auto; }
 .steps-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; }
 .steps-list li { display: flex; gap: 13px; padding-top: 17px; border-top: 1px solid var(--line); }
 .step-index { flex: 0 0 25px; color: var(--green); font-size: 13px; font-weight: 700; }
@@ -120,6 +129,9 @@ h1 span { color: var(--green); }
   .learning-visual { margin-top: 20px; }
   .learning-visual img { min-height: 205px; }
   .how-section { padding: 53px 0 55px; }
+  .contribute-section { padding-bottom: 50px; }
+  .contribute-prompt { align-items: stretch; flex-direction: column; }
+  .contribute-prompt .copy-button { align-self: flex-end; }
   .section-heading h2 { font-size: 22px; }
   .steps-list { grid-template-columns: 1fr; gap: 15px; }
   .steps-list li { padding-top: 13px; }

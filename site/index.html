@@ -20,38 +20,60 @@
 
     <main>
       <section class="install-section" aria-labelledby="page-title">
-        <div class="eyebrow"><span class="status-dot"></span> 知悟学习 skill · 抱佛脚</div>
-        <h1 id="page-title">抱佛脚，<br><span>陪你学会。</span></h1>
-        <p class="intro">知悟推出的抱佛脚 skill 会先了解你要学什么、手头有哪些资料，再和你一起定计划、分阶段学习。把下面这句话发给你的 AI Agent，就能开始安装。</p>
-
-        <div class="downloads-stat" aria-live="polite" aria-label="抱佛脚 skill 获取次数">
-          <span class="downloads-stat-label">已经陪伴大家获取</span>
-          <strong id="download-count" class="downloads-stat-value" title="成功获取次数；重复获取会重复计数" hidden></strong>
-          <span class="downloads-stat-suffix">次</span>
+        <div class="hero-intro">
+          <div class="eyebrow"><span class="status-dot"></span> 知悟学习 skill · 抱佛脚</div>
+          <h1 id="page-title">抱佛脚，<br><span>陪你学会。</span></h1>
+          <p class="intro">知悟推出的抱佛脚 skill 会先了解你要学什么、手头有哪些资料，再和你一起定计划、分阶段学习。把下面这句话发给你的 AI Agent，就能开始安装。</p>
         </div>
-        <p class="skill-version">当前最新版 <span id="skill-version">加载中</span></p>
 
-        <div class="prompt-label-row">
-        <label for="install-prompt">安装抱佛脚 skill</label>
-          <span class="prompt-hint">复制后发给你的 Agent</span>
-        </div>
-        <div class="prompt-box">
-        <textarea id="install-prompt" readonly spellcheck="false" aria-label="抱佛脚 skill 安装提示词">请按照 https://zhiwu.net.cn/install.json 中的说明，为当前 Agent 安装抱佛脚 skill，并告诉我如何调用。</textarea>
-          <div class="prompt-actions">
-            <div class="prompt-resource">
-              <a class="file-link" href="/skill/SKILL.md" target="_blank" rel="noreferrer">查看抱佛脚 skill 文件 <span aria-hidden="true">↗</span></a>
+        <div class="hero-action-grid">
+          <div class="install-column">
+            <div class="downloads-stat" aria-live="polite" aria-label="抱佛脚 skill 获取次数">
+              <span class="downloads-stat-label">已经陪伴大家获取</span>
+              <strong id="download-count" class="downloads-stat-value" title="成功获取次数；重复获取会重复计数" hidden></strong>
+              <span class="downloads-stat-suffix">次</span>
             </div>
-            <button id="copy-button" class="copy-button" type="button">
-              <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"></path></svg>
-              <span id="copy-label">复制提示词</span>
-            </button>
+            <p class="skill-version">当前最新版 <span id="skill-version">加载中</span></p>
+
+            <div class="prompt-label-row">
+              <label for="install-prompt">安装抱佛脚 skill</label>
+              <span class="prompt-hint">复制后发给你的 Agent</span>
+            </div>
+            <div class="prompt-box">
+              <textarea id="install-prompt" readonly spellcheck="false" aria-label="抱佛脚 skill 安装提示词">请按照 https://zhiwu.net.cn/install.json 中的说明，为当前 Agent 安装抱佛脚 skill，并告诉我如何调用。</textarea>
+              <div class="prompt-actions">
+                <div class="prompt-resource">
+                  <a class="file-link" href="/skill/SKILL.md" target="_blank" rel="noreferrer">查看抱佛脚 skill 文件 <span aria-hidden="true">↗</span></a>
+                </div>
+                <button id="copy-button" class="copy-button" type="button">
+                  <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"></path></svg>
+                  <span id="copy-label">复制提示词</span>
+                </button>
+              </div>
+            </div>
+            <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+            <div class="next-step">
+              <span class="next-number">01</span>
+              <p><strong>安装并加载后</strong><br>对 Agent 说「我想学习」，抱佛脚会一步步问你科目、目标和现有资料。</p>
+              <span class="next-arrow" aria-hidden="true">↓</span>
+            </div>
           </div>
-        </div>
-        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
-        <div class="next-step">
-          <span class="next-number">01</span>
-          <p><strong>安装并加载后</strong><br>对 Agent 说「我想学习」，抱佛脚会一步步问你科目、目标和现有资料。</p>
-          <span class="next-arrow" aria-hidden="true">↓</span>
+
+          <section class="contribute-section" aria-labelledby="contribute-title">
+            <div class="section-heading">
+              <span class="section-kicker">参与项目</span>
+              <h2 id="contribute-title">想一起完善知悟？</h2>
+              <p>把这句话发给你的 AI Agent，它会先阅读贡献指南，了解项目的协作流程。</p>
+            </div>
+            <div class="contribute-prompt">
+              <code id="contribute-prompt">请先阅读 https://github.com/zhyongrui/zhiwu 的 CONTRIBUTING.md</code>
+              <button id="contribute-copy" class="copy-button" type="button" aria-label="复制贡献提示词">
+                <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"></path></svg>
+                <span id="contribute-copy-label">复制提示词</span>
+              </button>
+            </div>
+            <p id="contribute-copy-status" class="copy-status" role="status" aria-live="polite"></p>
+          </section>
         </div>
       </section>
 
@@ -72,21 +94,6 @@
         </ol>
       </section>
 
-      <section class="contribute-section" aria-labelledby="contribute-title">
-        <div class="section-heading">
-          <span class="section-kicker">参与项目</span>
-          <h2 id="contribute-title">想一起完善知悟？</h2>
-          <p>把这句话发给你的 AI Agent，它会先阅读贡献指南，了解项目的协作流程。</p>
-        </div>
-        <div class="contribute-prompt">
-          <code id="contribute-prompt">请先阅读 https://github.com/zhyongrui/zhiwu 的 CONTRIBUTING.md</code>
-          <button id="contribute-copy" class="copy-button" type="button" aria-label="复制贡献提示词">
-            <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"></path></svg>
-            <span id="contribute-copy-label">复制提示词</span>
-          </button>
-        </div>
-        <p id="contribute-copy-status" class="copy-status" role="status" aria-live="polite"></p>
-      </section>
     </main>
 
     <footer class="footer">

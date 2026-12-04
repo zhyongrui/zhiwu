@@ -39,7 +39,13 @@ button, textarea { font: inherit; }
 }
 .repo-link, .footer a { color: var(--muted); font-size: 14px; }
 .repo-link:hover, .footer a:hover, .file-link:hover { color: var(--green); }
-.install-section { max-width: 690px; padding: 70px 0 0; }
+.install-section { padding: 70px 0 0; }
+.hero-intro { max-width: 700px; }
+.hero-action-grid {
+  display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+  align-items: center; gap: 48px; margin-top: 30px;
+}
+.install-column { min-width: 0; }
 .eyebrow, .section-kicker {
   display: inline-flex; align-items: center; gap: 9px; color: var(--green);
   font-size: 13px; font-weight: 700;
@@ -49,7 +55,7 @@ h1 { margin: 20px 0 15px; font-size: 54px; line-height: 1.18; font-weight: 700; 
 h1 span { color: var(--green); }
 .intro { max-width: 610px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.85; }
 .downloads-stat {
-  display: flex; align-items: baseline; gap: 9px; margin-top: 27px;
+  display: flex; align-items: baseline; gap: 9px; margin-top: 0;
   color: var(--muted); font-size: 14px; font-weight: 600;
 }
 .downloads-stat-label { color: var(--ink); }
@@ -93,17 +99,18 @@ h1 span { color: var(--green); }
 .learning-visual img { display: block; width: 100%; max-height: 440px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
 .learning-visual figcaption { margin-top: 8px; color: #7b8983; font-size: 12px; }
 .how-section { padding: 68px 0 75px; }
-.contribute-section { padding: 0 0 68px; }
 .section-heading { margin-bottom: 26px; }
 .section-heading h2 { margin: 8px 0 0; font-size: 25px; line-height: 1.4; }
 .contribute-section .section-heading { margin-bottom: 18px; }
+.contribute-section { min-width: 0; padding-left: 30px; border-left: 1px solid var(--line); }
+.contribute-section .section-heading h2 { font-size: 21px; }
 .contribute-section .section-heading p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 .contribute-prompt {
-  display: flex; align-items: center; justify-content: space-between; gap: 18px;
-  padding: 15px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+  display: grid; justify-items: start; gap: 14px;
+  padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
 }
 .contribute-prompt code { color: #40514b; font-family: inherit; font-size: 14px; overflow-wrap: anywhere; }
-.contribute-prompt .copy-button { flex: 0 0 auto; }
+.contribute-prompt .copy-button { min-width: 0; width: 100%; }
 .steps-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; }
 .steps-list li { display: flex; gap: 13px; padding-top: 17px; border-top: 1px solid var(--line); }
 .step-index { flex: 0 0 25px; color: var(--green); font-size: 13px; font-weight: 700; }
@@ -111,12 +118,14 @@ h1 span { color: var(--green); }
 .steps-list p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .footer { display: flex; justify-content: space-between; padding: 22px 0 28px; border-top: 1px solid var(--line); color: #7b8983; font-size: 12px; }
 
-@media (max-width: 680px) {
+@media (max-width: 800px) {
   .topbar, main, .footer { width: min(100% - 36px, 540px); }
   .topbar { height: 64px; }
   .brand { font-size: 17px; }
   .repo-link { font-size: 13px; }
   .install-section { padding-top: 47px; }
+  .hero-action-grid { grid-template-columns: 1fr; gap: 30px; margin-top: 24px; }
+  .contribute-section { padding: 24px 0 0; border-top: 1px solid var(--line); border-left: 0; }
   h1 { margin-top: 17px; font-size: 40px; }
   .intro { font-size: 15px; }
   .downloads-stat { margin-top: 21px; }
@@ -129,9 +138,8 @@ h1 span { color: var(--green); }
   .learning-visual { margin-top: 20px; }
   .learning-visual img { min-height: 205px; }
   .how-section { padding: 53px 0 55px; }
-  .contribute-section { padding-bottom: 50px; }
-  .contribute-prompt { align-items: stretch; flex-direction: column; }
-  .contribute-prompt .copy-button { align-self: flex-end; }
+  .contribute-prompt { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .contribute-prompt .copy-button { width: auto; min-width: 126px; }
   .section-heading h2 { font-size: 22px; }
   .steps-list { grid-template-columns: 1fr; gap: 15px; }
   .steps-list li { padding-top: 13px; }

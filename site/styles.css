@@ -59,6 +59,21 @@ h1 { margin: 20px 0 15px; font-size: 54px; line-height: 1.18; font-weight: 700; 
 h1 span { color: var(--green); }
 .slogan { margin: 0 0 12px; color: var(--coral); font-size: 30px; font-weight: 800; line-height: 1.45; }
 .intro { max-width: 610px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.85; }
+.easygpt-callout {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  margin-top: 34px; padding: 24px 28px; border: 1px solid #e9c5b8; border-radius: 12px;
+  background: linear-gradient(105deg, #fff0e8 0%, #fff8f1 55%, #f8f7e8 100%);
+  box-shadow: 0 12px 28px rgba(143, 82, 56, .08);
+}
+.easygpt-kicker { color: #a74732; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+.easygpt-callout h2 { margin: 3px 0 4px; font-size: 23px; line-height: 1.35; }
+.easygpt-callout p { margin: 0; color: #705e54; font-size: 14px; line-height: 1.65; }
+.easygpt-link {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 18px; border-radius: 7px; background: #aa4e36; color: #fff;
+  font-size: 14px; font-weight: 700; white-space: nowrap;
+}
+.easygpt-link:hover { background: #883b28; }
 .downloads-stat {
   display: flex; align-items: baseline; gap: 9px; margin-top: 0;
   color: var(--muted); font-size: 14px; font-weight: 600;
@@ -144,6 +159,9 @@ h1 span { color: var(--green); }
   .contribute-section { padding: 24px 0 0; border-top: 1px solid var(--line); border-left: 0; }
   h1 { margin-top: 17px; font-size: 40px; }
   .intro { font-size: 15px; }
+  .easygpt-callout { align-items: flex-start; flex-direction: column; gap: 16px; margin-top: 25px; padding: 19px; }
+  .easygpt-callout h2 { font-size: 20px; }
+  .easygpt-link { width: 100%; }
   .downloads-stat { margin-top: 21px; }
   .downloads-stat-value { font-size: 34px; }
   .prompt-label-row { margin-top: 27px; }

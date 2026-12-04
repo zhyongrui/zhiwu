@@ -6,7 +6,7 @@
 //   node serve.mjs run        在前台运行（看日志、调试用）
 // 每个学习项目在数据目录下的 <项目>/ 里：topic.json 是项目本身，data/qa/ 是问答（一问一个 JSON 文件），
 // files/ 是页面上的 AI 存下的资料。
-// 页面里提问，走这台电脑上 Claude Code 的登录（claude -p），花的是它的额度。
+// 页面回答由已登录的本机 Agent CLI 完成，优先使用启动 skill 时指定的 Agent。
 // 它能上网查；只读得到这个项目的文件夹和 topic.json 里 sources 写的路径（数据目录的 settings.json 里
 // readAnywhere 为 true 时，整台电脑都读得到）；只能往这个项目的 files/ 里写，不能运行命令。
 import http from 'node:http';
@@ -82,8 +82,15 @@ async function open(slug) {
     }
   }
   const url = BASE + '/' + (slug ? slug + '/' : '');
-  execFile(process.platform === 'darwin' ? 'open' : 'xdg-open', [url], () => {});
+  const [command, args] = browserCommand(url);
+  execFile(command, args, { windowsHide: true }, () => {});
   console.log(`抱佛脚：${url}`);
+}
+
+function browserCommand(url) {
+  if (process.platform === 'darwin') return ['/usr/bin/open', [url]];
+  if (process.platform === 'win32') return ['cmd.exe', ['/d', '/s', '/c', 'start', '""', url]];
+  return ['xdg-open', [url]];
 }
 
 async function stop(quiet) {
@@ -121,7 +128,7 @@ async function handle(req, res) {
     if (req.method !== 'DELETE' && !String(req.headers['content-type'] ?? '').startsWith('application/json')) return json(res, 415, { error: 'type' });
   }
   const url = new URL(req.url, BASE);
-  if (url.pathname === '/__bofj') return json(res, 200, { app: APP, pid: process.pid, code: CODE });
+  if (url.pathname === '/__bofj') return json(res, 200, { app: APP, pid: process.pid, code: CODE, agent: process.env.BAO_FO_JIAO_AGENT || 'auto' });
   // 页面用的几个开源库（Markdown、清理 HTML、公式），放在本机，不从网上取
   if (url.pathname.startsWith('/_vendor/') && req.method === 'GET') return sendVendor(res, url.pathname.slice(9));
   const parts = url.pathname.split('/').filter(Boolean);
@@ -488,7 +495,7 @@ const CLAUDE_TOOLS = {
   research: ['Read,Grep,Glob,WebSearch,WebFetch', 'WebSearch,WebFetch'],
 };
 const READ_ANYWHERE = 'Read,Grep,Glob';
-const NARROW = '\n\n这台电脑上，你只读得到这个学习项目的文件夹，和材料里列出的资料路径，别处的文件读不到。学习者想让你读他电脑上别的文件，可以在 Claude Code 里说「让 抱佛脚 能读我电脑上的文件」。';
+const NARROW = '\n\n你只读取这个学习项目的文件和材料里列出的来源。学习者想让你读取其他本地文件时，先说明需要在抱佛脚设置中开启对应访问权限。';
 // 数据目录下的 settings.json：{ "readAnywhere": true } 让页面上的 AI 能读整台电脑的文件
 function settings() {
   const s = readJson(path.join(ROOT, 'settings.json'));
@@ -517,7 +524,74 @@ function runAgent(opts) {
   run.done.then(() => { set.delete(run); if (!set.size && RUNS.get(opts.cwd) === set) RUNS.delete(opts.cwd); });
   return run;
 }
-function startAgent({ prompt, cwd, tools, onDelta = () => {}, onStatus = () => {} }) {
+function authenticatedProvider(name) {
+  if (name === 'codex') return spawnSync('codex', ['login', 'status'], { stdio: 'ignore', timeout: 5000 }).status === 0;
+  if (name === 'claude') {
+    const status = spawnSync('claude', ['auth', 'status'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 });
+    if (status.status !== 0) return false;
+    try { return JSON.parse(status.stdout).loggedIn !== false; } catch { return true; }
+  }
+  return false;
+}
+
+function selectedProvider() {
+  const requested = process.env.BAO_FO_JIAO_AGENT || 'auto';
+  if (requested === 'codex' || requested === 'claude') return requested;
+  if (process.env.CLAUDECODE && authenticatedProvider('claude')) return 'claude';
+  if (authenticatedProvider('codex')) return 'codex';
+  if (authenticatedProvider('claude')) return 'claude';
+  return null;
+}
+
+function startAgent(opts) {
+  const provider = selectedProvider();
+  if (provider === 'codex') return startCodexAgent(opts);
+  if (provider === 'claude') return startClaudeAgent(opts);
+  return { done: Promise.resolve({ error: 'no_cli', text: '' }), kill() {} };
+}
+
+function startCodexAgent({ prompt, cwd, tools, onDelta = () => {}, onStatus = () => {} }) {
+  const env = { ...process.env };
+  for (const k of SESSION_ENV) delete env[k];
+  const sandbox = tools === 'none' ? 'read-only' : 'workspace-write';
+  const restrictions = '\n\n你只能在当前学习项目中工作。仅阅读项目资料和 topic.json 中列出的来源；原始资料一律只读。只允许在项目 files/ 目录保存学生明确要求保存的文件。不要运行与学习无关的命令、安装软件或改动项目以外文件。';
+  const child = spawn('codex', [
+    'exec', '--json', '--sandbox', sandbox, '--cd', cwd, '--ephemeral',
+    '-c', 'approval_policy="never"', '-',
+  ], { cwd, env, stdio: ['pipe', 'pipe', 'pipe'] });
+  let text = '';
+  let stderr = '';
+  let settle;
+  const done = new Promise((resolve) => { settle = resolve; });
+  let over = false;
+  const finish = (result) => { if (!over) { over = true; settle(result); } };
+  child.on('error', (error) => finish({ error: error.code === 'ENOENT' ? 'no_cli' : 'upstream_error', message: error.message, text }));
+  child.stdin.on('error', () => {});
+  child.stdin.end(SYSTEM + restrictions + '\n\n' + prompt);
+  child.stderr.on('data', (chunk) => { stderr = (stderr + chunk).slice(-4000); });
+  readline.createInterface({ input: child.stdout }).on('line', (line) => {
+    let event;
+    try { event = JSON.parse(line); } catch { return; }
+    if (event.type === 'item.started' && event.item?.type === 'command_execution') onStatus('正在查阅资料');
+    if (event.type === 'item.completed' && event.item?.type === 'agent_message') {
+      const message = typeof event.item.text === 'string' ? event.item.text : (event.item.content ?? []).map((part) => part.text ?? '').join('');
+      if (message) { text = message; if (!over) onDelta(message); }
+    }
+    if (event.type === 'turn.failed' || event.type === 'error') {
+      const message = event.error?.message || event.message || event.error || 'Codex request failed';
+      finish({ error: errorCode(message), message: String(message).slice(0, 400), text });
+    }
+    if (event.type === 'turn.completed') finish(text ? { text, model: 'codex' } : { error: 'upstream_error', message: 'Codex returned no answer', text });
+  });
+  child.on('close', (code) => {
+    if (over) return;
+    if (stderr.trim()) console.error(new Date().toISOString(), 'Codex CLI:', stderr.trim().slice(-800));
+    finish(text ? { text, model: 'codex' } : { error: errorCode(stderr) || (code === 0 ? 'upstream_error' : 'session_expired'), message: stderr.trim().slice(-400), text });
+  });
+  return { done, kill: () => { if (!over) { finish({ error: 'cancelled', text }); child.kill('SIGTERM'); } } };
+}
+
+function startClaudeAgent({ prompt, cwd, tools, onDelta = () => {}, onStatus = () => {} }) {
   const env = { ...process.env };
   for (const k of SESSION_ENV) delete env[k];
   const t = CLAUDE_TOOLS[tools];

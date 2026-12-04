@@ -6,7 +6,7 @@ import re
 import sys
 import tempfile
 import time
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
@@ -19,7 +19,8 @@ VERSION_PATH = SKILL_DIR / "VERSION"
 FEATURES = (
     "抱佛脚会先确认你是要学习新内容、复习、备考，还是补薄弱点，再逐步了解科目与目标。",
     "抱佛脚会先盘点老师资料和已有笔记，再找出资料缺口并谨慎补充可靠来源。",
-    "抱佛脚会用少量问题诊断起点，把目标拆成短任务，并根据实际进度滚动调整计划。",
+    "计划确认后会直接进入交互学习页；起点诊断和后续练习都在那里进行。",
+    "抱佛脚会把目标拆成短任务，并根据实际进度滚动调整计划。",
     "抱佛脚采用短讲解、学生尝试和针对性反馈的节奏，并用回忆练习检查是否真正理解。",
     "抱佛脚会把学习进度和下一步写入学习记录，方便中断后轻松接着学。",
 )
@@ -53,7 +54,10 @@ def save_check_time(now: float) -> None:
     except (OSError, ValueError, TypeError, json.JSONDecodeError):
         state = {}
     state["checked_at"] = now
-    write_atomic(STATE_PATH, json.dumps(state).encode("utf-8") + b"\n")
+    try:
+        write_atomic(STATE_PATH, json.dumps(state).encode("utf-8") + b"\n")
+    except OSError:
+        pass
 
 
 def main() -> int:
@@ -72,19 +76,11 @@ def main() -> int:
         manifest = json.loads(fetch("version.json"))
         latest_text = str(manifest["version"])
         latest = parse_version(latest_text)
-        current_text = VERSION_PATH.read_text("utf-8").strip()
-        current = parse_version(current_text)
-    except FileNotFoundError:
-        current_text = "0"
-        current = (0,)
         try:
-            manifest = json.loads(fetch("version.json"))
-            latest_text = str(manifest["version"])
-            latest = parse_version(latest_text)
-        except (URLError, OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
-            save_check_time(now)
-            print(f"UPDATE_CHECK_FAILED: {error}", file=sys.stderr)
-            return 1
+            current_text = VERSION_PATH.read_text("utf-8").strip()
+            current = parse_version(current_text)
+        except FileNotFoundError:
+            current_text, current = "0", (0,)
     except (URLError, OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
         save_check_time(now)
         print(f"UPDATE_CHECK_FAILED: {error}", file=sys.stderr)
@@ -92,18 +88,28 @@ def main() -> int:
 
     try:
         if latest > current:
-            files = {
-                "SKILL.md": fetch("SKILL.md"),
-                "VERSION": (latest_text + "\n").encode("utf-8"),
-                "RELEASE_NOTES.md": fetch("RELEASE_NOTES.md"),
-                "scripts/check_update.py": fetch("scripts/check_update.py"),
-            }
-            try:
-                files["agents/openai.yaml"] = fetch("agents/openai.yaml")
-            except (URLError, OSError):
-                pass
+            package = json.loads(fetch("package-manifest.json"))
+            if package.get("name") != "bao-fo-jiao" or str(package.get("version", "")) != latest_text:
+                raise ValueError("package identity or version does not match release manifest")
+            paths = package.get("files")
+            if not isinstance(paths, list) or not paths:
+                raise ValueError("invalid package manifest")
+            files = {}
+            for relative_path in paths:
+                if not isinstance(relative_path, str):
+                    raise ValueError("invalid file path in package manifest")
+                safe_path = PurePosixPath(relative_path)
+                if (safe_path.is_absolute() or not safe_path.parts
+                        or "\\" in relative_path
+                        or any(part in (".", "..") for part in safe_path.parts)):
+                    raise ValueError("unsafe path in package manifest")
+                files[relative_path] = fetch(relative_path)
+            if "SKILL.md" not in files or "VERSION" not in files or "RELEASE_NOTES.md" not in files:
+                raise ValueError("package manifest is missing required skill files")
+            if files["VERSION"].decode("utf-8").strip() != latest_text:
+                raise ValueError("package version does not match release manifest")
             for relative_path, content in files.items():
-                write_atomic(SKILL_DIR / relative_path, content)
+                write_atomic(SKILL_DIR.joinpath(*PurePosixPath(relative_path).parts), content)
             print(f"UPDATE_APPLIED: {current_text} -> {latest_text}")
             print("RELEASE_NOTES:")
             print(files["RELEASE_NOTES.md"].decode("utf-8").strip())

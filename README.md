@@ -2,9 +2,9 @@
 
 知悟帮助学生学习新内容、复习和备考。项目计划逐步支持网页、iOS、Android、Windows 和 macOS，并提供可复用的学习 skill。
 
-目前仓库包含抱佛脚 skill，是学习流程和教学交互的第一版。客户端软件尚未开始开发。
+目前仓库包含抱佛脚 skill 和随包提供的本机交互学习页。多端客户端软件尚未开始开发；交互学习页当前需要 macOS、Node.js 18+ 和已登录的 Claude Code。
 
-知悟安装页位于 `site/`，现已部署到 [zhiwu.net.cn](https://zhiwu.net.cn)。构建后会将 skill 发布到 `site/dist/skill/`，首页提供可复制的 agent 安装提示词。维护 skill 时只改 `skills/bao-fo-jiao/` 下的源文件，再重新构建并部署网站。
+知悟安装页位于 `site/`，现已部署到 [zhiwu.net.cn](https://zhiwu.net.cn)。构建会将完整 skill 包及交互学习页发布到 `site/dist/skill/`，并生成 `package-manifest.json` 供安装器和自动更新器使用。维护 skill 时只改 `skills/bao-fo-jiao/` 下的源文件，再重新构建并部署网站。
 
 ## 仓库方向
 

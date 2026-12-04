@@ -1,0 +1,14 @@
+{
+  "name": "bao-fo-jiao",
+  "version": "1.1.0",
+  "description": "知悟交互学习页：AI 边讲边画，帮助搭建知识模型。",
+  "type": "module",
+  "private": true,
+  "bin": { "bao-fo-jiao": "serve.mjs" },
+  "scripts": {
+    "start": "node serve.mjs",
+    "stop": "node serve.mjs stop",
+    "check": "node check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

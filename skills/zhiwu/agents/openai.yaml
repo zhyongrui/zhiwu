@@ -1,0 +1,4 @@
+interface:
+  display_name: "知悟"
+  short_description: "陪学生按阶段学习、复习和备考"
+  default_prompt: "用知悟帮我规划并开始学习或复习。"

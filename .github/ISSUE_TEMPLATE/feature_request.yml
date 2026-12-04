@@ -1,0 +1,17 @@
+name: 功能建议
+description: 提出能改善学生学习流程的想法
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 学生遇到的情况
+      description: 描述学生当前的目标、困难和使用场景。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望结果
+      description: 学生完成什么后，能说明这个问题得到改善？
+    validations:
+      required: true

@@ -1,0 +1,24 @@
+name: 问题反馈
+description: 报告知悟中的错误或不符合预期的行为
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 遇到的问题
+      description: 请描述你想完成什么，以及实际发生了什么。不要粘贴个人学习资料或敏感信息。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 重现步骤
+      description: 哪些操作会触发这个问题？
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: 使用环境
+      description: 例如 skill 所用工具、操作系统或客户端版本。
+    validations:
+      required: false

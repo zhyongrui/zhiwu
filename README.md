@@ -1,0 +1,38 @@
+# 知悟
+
+知悟帮助学生学习新内容、复习和备考。项目计划逐步支持网页、iOS、Android、Windows 和 macOS，并提供可复用的学习 skill。
+
+目前仓库包含知悟 skill，是学习流程和教学交互的第一版。客户端软件尚未开始开发。
+
+## 仓库方向
+
+采用 monorepo，按产品边界放置不同端的客户端，并把可共享的学习流程、内容模型和设计规范沉淀为公共模块。客户端开始实现后，预期结构如下；现在不创建空目录：
+
+```text
+skills/zhiwu/       可复用的知悟 skill
+apps/web/           网页客户端
+apps/ios/           iOS 客户端
+apps/android/       Android 客户端
+apps/desktop/       Windows 和 macOS 客户端
+packages/           学习流程、API 客户端、设计系统等共享模块
+docs/               产品与架构决策
+```
+
+具体框架和共享代码边界等产品原型验证后再定。优先验证学习流程与跨设备学习记录，再选择实现方式；不要为了“多端”过早引入多套客户端或过度抽象。
+
+## 当前内容
+
+- [知悟 skill](skills/zhiwu/SKILL.md)：目标确认、资料盘点、学习诊断、分阶段计划、互动教学与进度复盘。
+- [架构方向](docs/architecture.md)：多端仓库的初步边界和待决事项。
+
+## 使用 Skill
+
+将 `skills/zhiwu/` 复制到支持 Agent Skills 的工具的 skills 目录，并按该工具的方式调用 `zhiwu`。Codex 用户可将其安装到 `~/.codex/skills/zhiwu/`。
+
+## 许可
+
+仓库当前没有附加开源许可证。GitHub 上的 public 可见性本身不会授予复制、修改或再发布的权限。项目确定发布许可后，再添加对应的 `LICENSE` 文件。
+
+## 参与
+
+功能建议和问题请使用 GitHub Discussions 与 Issues。提交代码前请阅读 [贡献指南](CONTRIBUTING.md)。

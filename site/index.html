@@ -23,16 +23,22 @@
         <h1 id="page-title">抱佛脚，<br><span>陪你学会。</span></h1>
         <p class="intro">知悟推出的抱佛脚 skill 会先了解你要学什么、手头有哪些资料，再和你一起定计划、分阶段学习。把下面这句话发给你的 AI Agent，就能开始安装。</p>
 
+        <div class="downloads-stat" aria-live="polite" aria-label="抱佛脚 skill 获取次数">
+          <span class="downloads-stat-label">已经陪伴大家获取</span>
+          <strong id="download-count" class="downloads-stat-value" title="成功获取次数；重复获取会重复计数" hidden></strong>
+          <span class="downloads-stat-suffix">次</span>
+        </div>
+        <p class="skill-version">当前最新版 <span id="skill-version">加载中</span></p>
+
         <div class="prompt-label-row">
         <label for="install-prompt">安装抱佛脚 skill</label>
           <span class="prompt-hint">复制后发给你的 Agent</span>
         </div>
         <div class="prompt-box">
-        <textarea id="install-prompt" readonly spellcheck="false" aria-label="抱佛脚 skill 安装提示词">请从 https://zhiwu.net.cn/skill/SKILL.md 获取并安装抱佛脚 skill 到当前 Agent 的个人 skills 目录下的 bao-fo-jiao/。若平台支持界面元数据，再保存 https://zhiwu.net.cn/skill/agents/openai.yaml。不要访问 GitHub，也不要运行其他命令。完成后告诉我如何调用。</textarea>
+        <textarea id="install-prompt" readonly spellcheck="false" aria-label="抱佛脚 skill 安装提示词">请按照 https://zhiwu.net.cn/install.json 中的说明，为当前 Agent 安装抱佛脚 skill，并告诉我如何调用。</textarea>
           <div class="prompt-actions">
             <div class="prompt-resource">
               <a class="file-link" href="/skill/SKILL.md" target="_blank" rel="noreferrer">查看抱佛脚 skill 文件 <span aria-hidden="true">↗</span></a>
-              <span id="download-count" class="download-count" title="成功获取次数；重复获取会重复计数" hidden></span>
             </div>
             <button id="copy-button" class="copy-button" type="button">
               <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"></path></svg>
@@ -41,7 +47,6 @@
           </div>
         </div>
         <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
-
         <div class="next-step">
           <span class="next-number">01</span>
           <p><strong>安装并加载后</strong><br>对 Agent 说「我想学习」，抱佛脚会一步步问你科目、目标和现有资料。</p>
@@ -77,13 +82,18 @@
       const label = document.querySelector("#copy-label");
       const status = document.querySelector("#copy-status");
       const downloadCount = document.querySelector("#download-count");
+      const version = document.querySelector("#skill-version");
       fetch("/api/download-count", { cache: "no-store" })
         .then((response) => response.ok ? response.json() : Promise.reject())
         .then(({ count }) => {
-          downloadCount.textContent = `累计获取 ${new Intl.NumberFormat("zh-CN").format(count)} 次`;
+          downloadCount.textContent = new Intl.NumberFormat("zh-CN").format(count);
           downloadCount.hidden = false;
         })
         .catch(() => {});
+      fetch("/skill/version.json", { cache: "no-store" })
+        .then((response) => response.ok ? response.json() : Promise.reject())
+        .then(({ version: latest }) => { version.textContent = `v${latest}`; })
+        .catch(() => { version.textContent = "暂不可用"; });
       button.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(prompt.value);

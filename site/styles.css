@@ -48,6 +48,17 @@ button, textarea { font: inherit; }
 h1 { margin: 20px 0 15px; font-size: 54px; line-height: 1.18; font-weight: 700; }
 h1 span { color: var(--green); }
 .intro { max-width: 610px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.85; }
+.downloads-stat {
+  display: flex; align-items: baseline; gap: 9px; margin-top: 27px;
+  color: var(--muted); font-size: 14px; font-weight: 600;
+}
+.downloads-stat-label { color: var(--ink); }
+.downloads-stat-value {
+  min-width: 1.6ch; color: var(--coral); font-size: 38px; line-height: 1.1;
+  font-variant-numeric: tabular-nums; font-weight: 750;
+}
+.downloads-stat-suffix { color: var(--coral); font-size: 17px; font-weight: 700; }
+.skill-version { margin: 5px 0 0; color: #84918b; font-size: 12px; }
 .prompt-label-row { display: flex; align-items: baseline; justify-content: space-between; margin: 36px 0 10px; }
 .prompt-label-row label { font-size: 14px; font-weight: 700; }
 .prompt-hint { color: #86918d; font-size: 12px; }
@@ -63,7 +74,6 @@ h1 span { color: var(--green); }
 }
 .file-link { color: var(--muted); font-size: 13px; }
 .prompt-resource { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
-.download-count { color: #84918b; font-size: 11px; line-height: 1.4; }
 .copy-button {
   min-width: 150px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
   gap: 8px; border: 0; border-radius: 6px; background: var(--green); color: #fff;
@@ -100,6 +110,8 @@ h1 span { color: var(--green); }
   .install-section { padding-top: 47px; }
   h1 { margin-top: 17px; font-size: 40px; }
   .intro { font-size: 15px; }
+  .downloads-stat { margin-top: 21px; }
+  .downloads-stat-value { font-size: 34px; }
   .prompt-label-row { margin-top: 27px; }
   .prompt-box textarea { min-height: 152px; font-size: 13px; }
   .prompt-actions { padding-left: 12px; }

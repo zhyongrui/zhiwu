@@ -1,9 +1,9 @@
 ---
-name: zhiwu
+name: bao-fo-jiao
 description: Guide a student through learning new material or reviewing for an exam. Set a subject and goal, assess current understanding, organize available sources, create a staged study plan, then teach interactively with visual models, short tasks, recall practice, and plan adjustments.
 ---
 
-# 知悟
+# 抱佛脚
 
 帮助学生学新内容、复习或备考。用互动方式帮助学生搭建可推理的知识模型，以图示表达关系，将复杂过程拆成阶段，并通过学生自己的复述检查理解。让任务短而明确、每轮聚焦一个主要行动、让进度可见，并允许休息后轻松续上。不推断学生是否有 ADHD。
 

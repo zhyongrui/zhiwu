@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import readline from 'node:readline';
-import { spawn, execFile } from 'node:child_process';
+import { spawn, spawnSync, execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { HERE, SLUG, embed, renderTopic, codeRev, listTopics, listModels } from './render.mjs';
 
@@ -264,6 +264,7 @@ async function newTopic(req, res) {
     learner: text(seed?.learner, 1200) || learner(),
     sources,
     brief: text(seed?.brief, 12000),
+    firstTurnInstruction: text(seed?.firstTurnInstruction, 2000),
     starters: (Array.isArray(seed?.starters) ? seed.starters : []).map((item) => text(item, 200)).filter(Boolean).slice(0, 4),
     createdAt: new Date().toISOString(),
     ...(!seed ? { preparing: true } : {}),
@@ -556,7 +557,7 @@ function startCodexAgent({ prompt, cwd, tools, onDelta = () => {}, onStatus = ()
   const sandbox = tools === 'none' ? 'read-only' : 'workspace-write';
   const restrictions = '\n\n你只能在当前学习项目中工作。仅阅读项目资料和 topic.json 中列出的来源；原始资料一律只读。只允许在项目 files/ 目录保存学生明确要求保存的文件。不要运行与学习无关的命令、安装软件或改动项目以外文件。';
   const child = spawn('codex', [
-    'exec', '--json', '--sandbox', sandbox, '--cd', cwd, '--ephemeral',
+    'exec', '--json', '--skip-git-repo-check', '--sandbox', sandbox, '--cd', cwd, '--ephemeral',
     '-c', 'approval_policy="never"', '-',
   ], { cwd, env, stdio: ['pipe', 'pipe', 'pipe'] });
   let text = '';

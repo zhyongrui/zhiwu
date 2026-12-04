@@ -73,7 +73,15 @@ if (!running) fail(`交互学习服务启动失败。可以检查日志：${path
 const response = await fetch(`${BASE}/api/new`, {
   method: 'POST',
   headers: { 'content-type': 'application/json', origin: BASE },
-  body: JSON.stringify({ q: handoff.question.trim(), topic: handoff.topic }),
+  body: JSON.stringify({
+    q: handoff.question.trim(),
+    topic: {
+      ...handoff.topic,
+      ...(typeof handoff.firstTurnInstruction === 'string' && handoff.firstTurnInstruction.trim()
+        ? { firstTurnInstruction: handoff.firstTurnInstruction.trim().slice(0, 2000) }
+        : {}),
+    },
+  }),
 });
 if (!response.ok) fail(`创建交互学习项目失败（HTTP ${response.status}）。`);
 const { slug } = await response.json();

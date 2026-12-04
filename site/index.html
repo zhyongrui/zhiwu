@@ -30,7 +30,10 @@
         <div class="prompt-box">
         <textarea id="install-prompt" readonly spellcheck="false" aria-label="抱佛脚 skill 安装提示词">请从 https://zhiwu.net.cn/skill/SKILL.md 获取并安装抱佛脚 skill 到当前 Agent 的个人 skills 目录下的 bao-fo-jiao/。若平台支持界面元数据，再保存 https://zhiwu.net.cn/skill/agents/openai.yaml。不要访问 GitHub，也不要运行其他命令。完成后告诉我如何调用。</textarea>
           <div class="prompt-actions">
-            <a class="file-link" href="/skill/SKILL.md" target="_blank" rel="noreferrer">查看抱佛脚 skill 文件 <span aria-hidden="true">↗</span></a>
+            <div class="prompt-resource">
+              <a class="file-link" href="/skill/SKILL.md" target="_blank" rel="noreferrer">查看抱佛脚 skill 文件 <span aria-hidden="true">↗</span></a>
+              <span id="download-count" class="download-count" title="成功获取次数；重复获取会重复计数" hidden></span>
+            </div>
             <button id="copy-button" class="copy-button" type="button">
               <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"></path></svg>
               <span id="copy-label">复制提示词</span>
@@ -73,6 +76,14 @@
       const prompt = document.querySelector("#install-prompt");
       const label = document.querySelector("#copy-label");
       const status = document.querySelector("#copy-status");
+      const downloadCount = document.querySelector("#download-count");
+      fetch("/api/download-count", { cache: "no-store" })
+        .then((response) => response.ok ? response.json() : Promise.reject())
+        .then(({ count }) => {
+          downloadCount.textContent = `累计获取 ${new Intl.NumberFormat("zh-CN").format(count)} 次`;
+          downloadCount.hidden = false;
+        })
+        .catch(() => {});
       button.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(prompt.value);

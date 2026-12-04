@@ -40,7 +40,7 @@ docs/               产品与架构决策
 node site/build.mjs
 ```
 
-将 `site/dist/` 部署到静态网站服务器。部署后 agent 可通过 `https://zhiwu.net.cn/skill/SKILL.md` 获取 skill。
+将 `site/dist/` 部署到静态网站服务器，并安装 `site/zhiwu-download-counter.service` 与 `site/download-counter.py`。网站会显示成功获取 skill 文件的累计请求次数；重复获取会重复计数，不代表独立用户数。计数服务不保存 IP 或学习内容。
 
 ## 许可
 

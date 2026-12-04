@@ -62,6 +62,8 @@ h1 span { color: var(--green); }
   padding: 9px 12px 9px 18px; border-top: 1px solid #edf1ef;
 }
 .file-link { color: var(--muted); font-size: 13px; }
+.prompt-resource { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.download-count { color: #84918b; font-size: 11px; line-height: 1.4; }
 .copy-button {
   min-width: 150px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
   gap: 8px; border: 0; border-radius: 6px; background: var(--green); color: #fff;

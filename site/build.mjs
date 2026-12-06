@@ -11,6 +11,7 @@ await mkdir(path.join(dist, "assets"), { recursive: true });
 await mkdir(path.join(dist, "skill"), { recursive: true });
 await cp(path.join(here, "index.html"), path.join(dist, "index.html"));
 await cp(path.join(here, "styles.css"), path.join(dist, "styles.css"));
+await cp(path.join(here, "assets", "developer-wechat.png"), path.join(dist, "assets", "developer-wechat.png"));
 await cp(path.join(here, "assets", "learning-map.png"), path.join(dist, "assets", "learning-map.png"));
 await cp(path.join(here, "assets", "bao-fo-jiao-study.jpg"), path.join(dist, "assets", "bao-fo-jiao-study.jpg"));
 await cp(path.join(here, "assets", "bao-fo-jiao-study-night.jpg"), path.join(dist, "assets", "bao-fo-jiao-study-night.jpg"));

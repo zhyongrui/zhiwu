@@ -11,7 +11,7 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 
-BASE_URL = "https://zhiwu.net.cn/skill"
+BASE_URL = "https://baofojiao.zhiwu.net.cn/skill"
 INTERVAL_SECONDS = 8 * 60 * 60
 SKILL_DIR = Path(__file__).resolve().parent.parent
 STATE_PATH = SKILL_DIR / ".update-check.json"

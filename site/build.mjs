@@ -10,6 +10,7 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(path.join(dist, "assets"), { recursive: true });
 await mkdir(path.join(dist, "skill"), { recursive: true });
 await cp(path.join(here, "index.html"), path.join(dist, "index.html"));
+await cp(path.join(here, "skills-directory.html"), path.join(dist, "skills-directory.html"));
 await cp(path.join(here, "styles.css"), path.join(dist, "styles.css"));
 await cp(path.join(here, "assets", "developer-wechat.png"), path.join(dist, "assets", "developer-wechat.png"));
 await cp(path.join(here, "assets", "learning-map.png"), path.join(dist, "assets", "learning-map.png"));
@@ -44,12 +45,12 @@ const version = (await readFile(path.join(skillSource, "VERSION"), "utf8")).trim
 await writeFile(path.join(skillTarget, "version.json"), JSON.stringify({ name: "bao-fo-jiao", version }) + "\n");
 await writeFile(path.join(skillTarget, "package-manifest.json"), JSON.stringify({ name: "bao-fo-jiao", version, files }, null, 2) + "\n");
 
-const prompt = "请为当前 Agent 安装抱佛脚：读取 https://zhiwu.net.cn/skill/package-manifest.json 中的 files 清单，逐项下载 https://zhiwu.net.cn/skill/<相对路径> 并保留子目录，安装到个人 skills/bao-fo-jiao/。不要访问 GitHub。完成后告诉我如何调用。";
+const prompt = "请为当前 Agent 安装抱佛脚：读取 https://baofojiao.zhiwu.net.cn/skill/package-manifest.json 中的 files 清单，逐项下载 https://baofojiao.zhiwu.net.cn/skill/<相对路径> 并保留子目录，安装到个人 skills/bao-fo-jiao/。不要访问 GitHub。完成后告诉我如何调用。";
 const manifest = {
   name: "抱佛脚",
   description: "知悟提供的抱佛脚学习 skill，陪学生学习、复习和备考。",
   prompt,
-  skill: "https://zhiwu.net.cn/skill/SKILL.md",
+  skill: "https://baofojiao.zhiwu.net.cn/skill/SKILL.md",
 };
 await writeFile(path.join(dist, "install.json"), JSON.stringify(manifest, null, 2) + "\n");
 console.log(`Built static site at ${dist}`);
